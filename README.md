@@ -45,9 +45,10 @@ Clone the repository to your local machine:
 ```bash
 git clone [https://github.com/iamrizal01/MultiEncryption.git](https://github.com/iamrizal01/MultiEncryption.git)
 cd MultiEncryption
+```
 
-🤝 Contributing
+### 🤝 Contributing
 Contributions, issues, and feature requests are welcome! Feel free to check the issues page.
 <div align="center">
-Developed with ❤️ by <a href="https://www.google.com/search?q=https://github.com/iamrizal01">RizzXD</a>
+Developed with ❤️ by <a href="https://www.google.com/sear###ch?q=https://github.com/iamrizal01">RizzXD</a>
 </div>
