@@ -50,5 +50,5 @@ cd MultiEncryption
 ### 🤝 Contributing
 Contributions, issues, and feature requests are welcome! Feel free to check the issues page.
 <div align="center">
-Developed with ❤️ by <a href="https://www.google.com/sear###ch?q=https://github.com/iamrizal01">RizzXD</a>
+Developed with ❤️ by <a href="https://github.com/iamrizal01">RizzXD</a>
 </div>
