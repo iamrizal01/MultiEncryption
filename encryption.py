@@ -59,7 +59,7 @@ def decode(data: str, custom_key: str = None):
 
 def looping():
     while True:
-        if __name__ == "__main__":
+        try:
             text = input("Input Text Uhhhhhhh :")
             custom_key = "rizzxd"    
             print("="*50)
@@ -71,5 +71,9 @@ def looping():
             print("="*50)
             decrypted = decode(encrypted, custom_key)
             print(f"\nFinal Result: {decrypted}")
+        except (EOFError, KeyboardInterrupt):
+            print("\nExiting...")
+            break
 
-looping();
+if __name__ == "__main__":
+    looping()
