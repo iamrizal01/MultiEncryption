@@ -1,0 +1,4 @@
+## 2024-05-18 - Hardcoded Key and DoS on Import
+**Vulnerability:** A hardcoded custom key ("rizzxd") was embedded within the codebase in an infinite `while True` loop that had a malformed `if __name__ == "__main__":` check inside the loop. This exposed the key and additionally triggered a Denial of Service via infinite CPU spinning when imported as a module. There was also a potential `ZeroDivisionError` when providing an empty key string.
+**Learning:** Python scripts containing interactive CLI logic must have standard execution blocks placed correctly (at the module's bottom, not within functions looping over user input), and should validate key inputs strictly instead of relying on loose truthiness, falling back safely.
+**Prevention:** Use `os.environ.get()` for sensitive values, implement length checks for byte/string buffers, and strictly gate CLI execution with standard main blocks.
