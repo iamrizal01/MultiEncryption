@@ -1,4 +1,6 @@
 import base64
+import os
+import sys
 
 def custom_encode_layer3(data: bytes, key: str = None) -> bytes:
     if not isinstance(data, bytes):
@@ -60,8 +62,13 @@ def decode(data: str, custom_key: str = None):
 def looping():
     while True:
         if __name__ == "__main__":
+            # 🛡️ Security: Securely get encryption key from environment variable
+            custom_key = os.environ.get("ENCRYPTION_KEY")
+            if not custom_key:
+                print("Error: Required environment variable is missing. Cannot proceed securely.")
+                sys.exit(1)
+
             text = input("Input Text Uhhhhhhh :")
-            custom_key = "rizzxd"    
             print("="*50)
             print("ENCODING")
             print("="*50)
