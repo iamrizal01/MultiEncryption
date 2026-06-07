@@ -1,4 +1,6 @@
 import base64
+import os
+import sys
 
 def custom_encode_layer3(data: bytes, key: str = None) -> bytes:
     if not isinstance(data, bytes):
@@ -60,8 +62,18 @@ def decode(data: str, custom_key: str = None):
 def looping():
     while True:
         if __name__ == "__main__":
-            text = input("Input Text Uhhhhhhh :")
-            custom_key = "rizzxd"    
+            try:
+                text = input("Input Text Uhhhhhhh :")
+            except (EOFError, KeyboardInterrupt):
+                print("\nExiting...")
+                break
+
+            # 🛡️ Sentinel: Never hardcode secrets. Read from environment.
+            custom_key = os.environ.get('ENCRYPTION_KEY')
+            if not custom_key:
+                print("Error: ENCRYPTION_KEY environment variable is not set.", file=sys.stderr)
+                sys.exit(1)
+
             print("="*50)
             print("ENCODING")
             print("="*50)
