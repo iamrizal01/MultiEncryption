@@ -1,4 +1,6 @@
 import base64
+import os
+import sys
 
 def custom_encode_layer3(data: bytes, key: str = None) -> bytes:
     if not isinstance(data, bytes):
@@ -58,10 +60,16 @@ def decode(data: str, custom_key: str = None):
     return dec_l1.decode()
 
 def looping():
+    # 🛡️ Sentinel: Securely load ENCRYPTION_KEY from environment instead of hardcoding
+    custom_key = os.environ.get("ENCRYPTION_KEY")
+    if not custom_key:
+        # 🛡️ Sentinel: Fail securely if the secret is missing, don't expose sensitive info
+        sys.stderr.write("Error: ENCRYPTION_KEY environment variable is required.\n")
+        sys.exit(1)
+
     while True:
-        if __name__ == "__main__":
+        try:
             text = input("Input Text Uhhhhhhh :")
-            custom_key = "rizzxd"    
             print("="*50)
             print("ENCODING")
             print("="*50)
@@ -71,5 +79,9 @@ def looping():
             print("="*50)
             decrypted = decode(encrypted, custom_key)
             print(f"\nFinal Result: {decrypted}")
+        except (EOFError, KeyboardInterrupt):
+            # 🛡️ Sentinel: Gracefully handle EOFError and KeyboardInterrupt for non-interactive input
+            break
 
-looping();
+if __name__ == "__main__":
+    looping()
