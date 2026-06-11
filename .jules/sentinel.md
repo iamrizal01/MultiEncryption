@@ -1,0 +1,4 @@
+## 2026-06-11 - [Hardcoded Encryption Key in Source]
+**Vulnerability:** A hardcoded symmetric encryption key was used in the codebase (`custom_key = "rizzxd"` in `encryption.py`). Hardcoded secrets are a critical vulnerability because they can be easily extracted by an attacker and used to decrypt sensitive data globally across instances.
+**Learning:** Even custom or "toy" cryptographic algorithms need proper key management. Hardcoding keys bypasses the entire point of key-based encryption, turning it effectively into weak obfuscation. Also, interactive CLI tools must handle pipe termination (EOF) safely without crashing to avoid error disclosures.
+**Prevention:** Keys should always be injected via environment variables (e.g. `os.environ.get("ENCRYPTION_KEY")`), secret management systems, or secure vaults. Never commit keys to version control.
