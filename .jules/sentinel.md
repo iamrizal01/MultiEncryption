@@ -1,0 +1,7 @@
+## 2024-05-19 - Hardcoded Secret Key & Unsafe Module Execution
+
+**Vulnerability:** A hardcoded key (`rizzxd`) was used for XOR custom encryption in `encryption.py`, making it trivially exposed. Additionally, an uncontrolled infinite execution loop upon import, and unhandled `EOFError`/`KeyboardInterrupt` vulnerabilities existed in the interactive prompt, creating risk for denial of service or unexpected execution artifacts when imported as a module.
+
+**Learning:** Hardcoding symmetric keys allows anyone with access to the source code to trivially decode the custom layer. Even in experimental/learning projects, embedding secrets natively in code is bad practice. Also, failing to wrap executable prompt loops with `if __name__ == "__main__":` causes scripts to execute immediately when imported, preventing code reuse and potentially causing unexpected state alterations. Furthermore, input prompts inside `while True` loops must safely handle stdin interruption (like EOF when piped or CTRL+C).
+
+**Prevention:** Use environment variables (e.g. `os.environ.get("ENCRYPTION_KEY")`) or secure secret management systems instead of hardcoding keys. Use `if __name__ == "__main__":` to guard CLI interaction code from being executed when code is imported as a library. Wrap infinite interactive loops with `try/except` to gracefully catch and break on `EOFError` and `KeyboardInterrupt`.
