@@ -1,0 +1,4 @@
+## 2024-06-20 - Hardcoded Fallback Key in Custom XOR Cipher
+**Vulnerability:** The custom XOR cipher layers (`custom_encode_layer3` and `custom_decode_layer3`) in `encryption.py` used a hardcoded insecure fallback key (`0xAA`) when no key was provided. Furthermore, the main executable loop hardcoded the custom key (`rizzxd`) inside the codebase.
+**Learning:** This codebase incorrectly prioritized functional fallback over secure failure. The fallback key provided a false sense of security while remaining trivial to break.
+**Prevention:** Always fail securely by raising exceptions or exiting gracefully when required security parameters (like encryption keys) are missing. Rely on environment variables or secure configuration management for injecting secrets, and never hardcode fallback cryptographic materials in the code.
