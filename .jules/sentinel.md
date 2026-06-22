@@ -1,0 +1,4 @@
+## 2024-05-18 - Hardcoded Key and Insecure Fallback in Custom Crypto
+**Vulnerability:** The `encryption.py` script contained a hardcoded XOR key (`rizzxd`) and used an insecure static fallback (`0xAA`) if no key was provided. It also caused an infinite loop when imported as a module, causing a potential denial of service or unexpected behavior.
+**Learning:** Hardcoded secrets in scripts and insecure fallbacks defeat the purpose of encryption layers, providing a false sense of security. Modules must use `if __name__ == "__main__":` to guard execution loops to allow safe imports.
+**Prevention:** Keys must always be sourced securely from the environment or a secrets manager. Fallbacks for encryption keys must be removed in favor of explicit failures (e.g., throwing an error). Implement standard Python entrypoint guards for CLI scripts.
