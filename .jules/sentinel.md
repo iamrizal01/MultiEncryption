@@ -1,0 +1,4 @@
+## 2024-11-23 - Hardcoded Encryption Key and Insecure Fallback
+**Vulnerability:** A hardcoded key `"rizzxd"` was present in the `encryption.py` script. Also, `custom_encode_layer3` and `custom_decode_layer3` had an insecure fallback to XOR with `0xAA` if no key was provided.
+**Learning:** These practices could expose sensitive data due to weak static encryption and deterministic execution if a custom key is ever omitted or compromised.
+**Prevention:** Avoid hardcoded secrets in source code by leveraging environment variables. Reject operations requiring encryption keys outright (fail securely) instead of using an insecure fallback.
