@@ -1,0 +1,4 @@
+## 2024-06-25 - Hardcoded Secrets and Insecure Fallbacks
+**Vulnerability:** The `encryption.py` script contained a hardcoded XOR key (`"rizzxd"`) and an insecure fallback logic (`0xAA`) for missing keys.
+**Learning:** Using an insecure fallback when a key is missing bypasses encryption protections and creates a false sense of security. Hardcoded secrets are immediately exposed in source code.
+**Prevention:** Keys should always be injected via secure environment variables or configuration files. If an expected key is missing, the application must "fail securely" by aborting the operation (e.g., throwing a `ValueError` or exiting with `sys.exit()`) instead of falling back to a default, weak state.
