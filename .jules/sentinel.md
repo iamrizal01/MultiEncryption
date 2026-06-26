@@ -1,0 +1,4 @@
+## 2024-05-15 - Hardcoded Encryption Key & Insecure Fallback
+**Vulnerability:** The custom XOR cipher `encryption.py` used a hardcoded fallback key `0xAA` if a key was not provided, and the interactive loop hardcoded the key `"rizzxd"` inside the script instead of fetching it dynamically.
+**Learning:** Hardcoding encryption keys creates a single point of failure and a significant security risk, especially in tools meant to secure data. Using an insecure fallback like `0xAA` means even without a key, data isn't protected appropriately. In addition, the app didn't fail securely, allowing it to continue operating insecurely.
+**Prevention:** Keys should always be fetched securely from environment variables (e.g., `os.environ.get("ENCRYPTION_KEY")`) or a key management system. Code must fail securely (e.g. exit or raise `ValueError`) when cryptographic keys are missing rather than providing insecure fallback operations.
