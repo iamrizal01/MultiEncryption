@@ -1,0 +1,4 @@
+## 2024-06-27 - Remove Hardcoded Key and Insecure Fallback in Custom Cipher
+**Vulnerability:** The `custom_encode_layer3` and `custom_decode_layer3` functions used a hardcoded insecure fallback (`0xAA`) if a key was not provided. Furthermore, the interactive command loop hardcoded the key `"rizzxd"`.
+**Learning:** Hardcoded keys and insecure fallbacks for encryption completely undermine the security model. An attacker could trivially bypass or guess the expected encryption.
+**Prevention:** Keys should be loaded securely from the environment or a secure store at runtime. The fallback in an encryption routine should fail securely (e.g., raise an exception) rather than silently degrade security.
