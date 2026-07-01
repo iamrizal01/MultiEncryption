@@ -1,0 +1,4 @@
+## 2024-07-01 - Hardcoded secret and insecure fallback
+**Vulnerability:** A hardcoded key (`"rizzxd"`) was used in the default looping script and an insecure fallback key behavior (`0xAA`) was used inside the layer 3 encode/decode functions when a key was not provided.
+**Learning:** Hardcoding secrets exposes them in source control. Additionally, providing weak static fallback behaviors obscures configuration errors, making systems appear functional while actively bypassing intended security mechanisms.
+**Prevention:** Keys must always be provided externally via environment variables (e.g. `os.environ.get("ENCRYPTION_KEY")`) or secure vaults. If a key is expected for an encryption mechanism, the application should fail securely (e.g., raise an error or exit) instead of falling back to a static operation.
