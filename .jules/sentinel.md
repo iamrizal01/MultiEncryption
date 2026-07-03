@@ -1,0 +1,4 @@
+## 2024-03-24 - [CRITICAL] Fixed Hardcoded Secret and Insecure Fallback in Encryption Logic
+**Vulnerability:** A hardcoded custom key (`rizzxd`) was used in the `looping()` function, and the `custom_encode_layer3`/`custom_decode_layer3` functions had an insecure fallback to XOR the data with a static `0xAA` if no key was provided.
+**Learning:** Hardcoded keys and insecure fallbacks in custom encryption schemes expose the data to trivial recovery, negating the purpose of multi-layer encoding. The design mistakenly prioritized avoiding application crashes over secure operation.
+**Prevention:** Ensure cryptographic functions strictly require valid keys instead of offering predictable fallbacks. Enforce configuration of secrets (like `ENCRYPTION_KEY`) through secure environment variables rather than hardcoding them in the source.
