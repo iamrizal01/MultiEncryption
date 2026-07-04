@@ -1,4 +1,6 @@
 import base64
+import os
+import sys
 
 def custom_encode_layer3(data: bytes, key: str = None) -> bytes:
     if not isinstance(data, bytes):
@@ -11,7 +13,7 @@ def custom_encode_layer3(data: bytes, key: str = None) -> bytes:
             result.append(byte ^ key_bytes[i % len(key_bytes)])
         return bytes(result)
     else:
-        return bytes(b ^ 0xAA for b in data)
+        raise ValueError("Encryption key is missing.")
 
 def custom_decode_layer3(data: bytes, key: str = None) -> bytes:
     if not isinstance(data, bytes):
@@ -24,7 +26,7 @@ def custom_decode_layer3(data: bytes, key: str = None) -> bytes:
             result.append(byte ^ key_bytes[i % len(key_bytes)])
         return bytes(result)
     else:
-        return bytes(b ^ 0xAA for b in data)
+        raise ValueError("Encryption key is missing.")
 
 def encode(data: str, custom_key: str = None):
     data_bytes = data.encode() if isinstance(data, str) else data
@@ -58,18 +60,26 @@ def decode(data: str, custom_key: str = None):
     return dec_l1.decode()
 
 def looping():
-    while True:
-        if __name__ == "__main__":
-            text = input("Input Text Uhhhhhhh :")
-            custom_key = "rizzxd"    
-            print("="*50)
-            print("ENCODING")
-            print("="*50)
-            encrypted = encode(text, custom_key)
-            print("\n" + "="*50)
-            print("DECODING")
-            print("="*50)
-            decrypted = decode(encrypted, custom_key)
-            print(f"\nFinal Result: {decrypted}")
+    custom_key = os.environ.get("ENCRYPTION_KEY")
+    if not custom_key:
+        sys.exit("ENCRYPTION_KEY environment variable is required.")
 
-looping();
+    while True:
+        try:
+            text = input("Input Text Uhhhhhhh :")
+        except (EOFError, KeyboardInterrupt):
+            print("\nExiting...")
+            break
+
+        print("="*50)
+        print("ENCODING")
+        print("="*50)
+        encrypted = encode(text, custom_key)
+        print("\n" + "="*50)
+        print("DECODING")
+        print("="*50)
+        decrypted = decode(encrypted, custom_key)
+        print(f"\nFinal Result: {decrypted}")
+
+if __name__ == "__main__":
+    looping()
