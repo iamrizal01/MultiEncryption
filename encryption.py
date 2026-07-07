@@ -4,27 +4,27 @@ def custom_encode_layer3(data: bytes, key: str = None) -> bytes:
     if not isinstance(data, bytes):
         data = data.encode()
     
-    if key:
-        result = bytearray()
-        key_bytes = key.encode() if isinstance(key, str) else key
-        for i, byte in enumerate(data):
-            result.append(byte ^ key_bytes[i % len(key_bytes)])
-        return bytes(result)
-    else:
-        return bytes(b ^ 0xAA for b in data)
+    if not key:
+        raise ValueError("Encryption key is required for Layer 3 encoding")
+
+    result = bytearray()
+    key_bytes = key.encode() if isinstance(key, str) else key
+    for i, byte in enumerate(data):
+        result.append(byte ^ key_bytes[i % len(key_bytes)])
+    return bytes(result)
 
 def custom_decode_layer3(data: bytes, key: str = None) -> bytes:
     if not isinstance(data, bytes):
         data = data.encode()
     
-    if key:
-        result = bytearray()
-        key_bytes = key.encode() if isinstance(key, str) else key
-        for i, byte in enumerate(data):
-            result.append(byte ^ key_bytes[i % len(key_bytes)])
-        return bytes(result)
-    else:
-        return bytes(b ^ 0xAA for b in data)
+    if not key:
+        raise ValueError("Encryption key is required for Layer 3 decoding")
+
+    result = bytearray()
+    key_bytes = key.encode() if isinstance(key, str) else key
+    for i, byte in enumerate(data):
+        result.append(byte ^ key_bytes[i % len(key_bytes)])
+    return bytes(result)
 
 def encode(data: str, custom_key: str = None):
     data_bytes = data.encode() if isinstance(data, str) else data
@@ -57,11 +57,15 @@ def decode(data: str, custom_key: str = None):
     
     return dec_l1.decode()
 
+import os
+
 def looping():
     while True:
-        if __name__ == "__main__":
+        try:
             text = input("Input Text Uhhhhhhh :")
-            custom_key = "rizzxd"    
+            custom_key = os.environ.get("ENCRYPTION_KEY")
+            if not custom_key:
+                raise ValueError("ENCRYPTION_KEY environment variable is not set")
             print("="*50)
             print("ENCODING")
             print("="*50)
@@ -71,5 +75,9 @@ def looping():
             print("="*50)
             decrypted = decode(encrypted, custom_key)
             print(f"\nFinal Result: {decrypted}")
+        except (EOFError, KeyboardInterrupt):
+            print("\nExiting gracefully...")
+            break
 
-looping();
+if __name__ == "__main__":
+    looping()
